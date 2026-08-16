@@ -17,13 +17,13 @@ export default function Home() {
       </h1>
       <div className="flex flex-col gap-4 w-full max-w-xs">
         <Link
-          href="/admin"
+          href="/admin/login"
           className="btn-touch bg-masa-700 text-white"
         >
           Acceso Admin
         </Link>
         <Link
-          href="/repartidor"
+          href="/repartidor/login"
           className="btn-touch bg-masa-500 text-white"
         >
           Acceso Repartidor

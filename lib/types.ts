@@ -23,14 +23,12 @@ export interface ItemInventario {
 }
 
 export interface EntregaPendienteSync {
-  id: string; // uuid generado en cliente
+  id: string; // uuid generado en cliente — se usa como clave de idempotencia
   fecha: string;
-  repartidor_id: string;
   cliente_id: string;
   producto_id: string;
   cantidad: number;
-  precio_aplicado: number;
-  tipo_pago: TipoPago;
+  cobrar_ahora: boolean;
   sincronizado: boolean;
   creado_en: string;
 }

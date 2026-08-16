@@ -10,7 +10,7 @@ class OfflineDB extends Dexie {
     super("reparto_offline");
     this.version(1).stores({
       // "sincronizado" indexado para poder pedir rápido "todo lo pendiente de subir"
-      entregas: "id, sincronizado, fecha, repartidor_id",
+      entregas: "id, sincronizado, fecha",
     });
   }
 }
