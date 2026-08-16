@@ -49,8 +49,15 @@ export default function LoginAdminPage() {
     setCargando(false);
 
     if (insertError) {
+      // Mostramos el motivo real (código + mensaje de Postgres/Supabase) en
+      // vez de un mensaje genérico, para poder diagnosticar sin DevTools.
+      const yaExisteAdmin = insertError.code === "42501" || insertError.code === "PGRST301";
       setError(
-        "Ya existe un administrador para este proyecto. Pide a esa persona que te dé acceso, o inicia sesión si ya la creaste."
+        yaExisteAdmin
+          ? "Ya existe un administrador para este proyecto. Pide a esa persona que te dé acceso, o inicia sesión si ya la creaste."
+          : `No se pudo crear el admin (código ${insertError.code ?? "?"}): ${insertError.message}${
+              insertError.details ? " — " + insertError.details : ""
+            }${insertError.hint ? " — pista: " + insertError.hint : ""}`
       );
       return;
     }
